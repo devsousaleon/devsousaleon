@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="316" viewBox="0 0 440 316" role="img" aria-labelledby="title desc">
   <title id="title">devsousaleon — repository languages</title>
-  <desc id="desc">C#: 56.26%; ShaderLab: 33.36%; HLSL: 5.80%; JavaScript: 1.98%; PowerShell: 1.94%; Other: 0.66%</desc>
+  <desc id="desc">C#: 56.62%; ShaderLab: 33.09%; HLSL: 5.75%; JavaScript: 1.96%; PowerShell: 1.92%; Other: 0.65%</desc>
   <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#1a1b2e"/></linearGradient></defs>
   <rect x=".5" y=".5" width="439" height="315" rx="18" fill="url(#bg)" stroke="#3b4261"/>
   <g font-family="Segoe UI, Arial, sans-serif">
@@ -9,26 +9,26 @@
     <text x="24" y="61" fill="#a9b1d6" font-size="12">Share of code bytes · forks excluded</text>
     <defs><clipPath id="bar"><rect x="24" y="81" width="392" height="12" rx="6"/></clipPath></defs>
     <rect x="24" y="81" width="392" height="12" rx="6" fill="#24283b"/>
-    <g clip-path="url(#bar)"><rect x="24.000" y="81" width="220.536" height="12" fill="#bb9af7"/><rect x="244.536" y="81" width="130.772" height="12" fill="#7aa2f7"/><rect x="375.308" y="81" width="22.735" height="12" fill="#9ece6a"/><rect x="398.044" y="81" width="7.764" height="12" fill="#e0af68"/><rect x="405.808" y="81" width="7.605" height="12" fill="#f7768e"/><rect x="413.413" y="81" width="2.587" height="12" fill="#2ac3de"/></g>
+    <g clip-path="url(#bar)"><rect x="24.000" y="81" width="221.934" height="12" fill="#bb9af7"/><rect x="245.934" y="81" width="129.706" height="12" fill="#7aa2f7"/><rect x="375.640" y="81" width="22.550" height="12" fill="#9ece6a"/><rect x="398.190" y="81" width="7.701" height="12" fill="#e0af68"/><rect x="405.891" y="81" width="7.543" height="12" fill="#f7768e"/><rect x="413.434" y="81" width="2.566" height="12" fill="#2ac3de"/></g>
     <circle cx="30" cy="120" r="5" fill="#bb9af7"/>
       <text x="46" y="125" fill="#c0caf5" font-size="15">C#</text>
-      <text x="416" y="125" text-anchor="end" fill="#bb9af7" font-size="15" font-weight="600">56.26%</text>
+      <text x="416" y="125" text-anchor="end" fill="#bb9af7" font-size="15" font-weight="600">56.62%</text>
 <circle cx="30" cy="146.4" r="5" fill="#7aa2f7"/>
       <text x="46" y="151.4" fill="#c0caf5" font-size="15">ShaderLab</text>
-      <text x="416" y="151.4" text-anchor="end" fill="#7aa2f7" font-size="15" font-weight="600">33.36%</text>
+      <text x="416" y="151.4" text-anchor="end" fill="#7aa2f7" font-size="15" font-weight="600">33.09%</text>
 <circle cx="30" cy="172.8" r="5" fill="#9ece6a"/>
       <text x="46" y="177.8" fill="#c0caf5" font-size="15">HLSL</text>
-      <text x="416" y="177.8" text-anchor="end" fill="#9ece6a" font-size="15" font-weight="600">5.80%</text>
+      <text x="416" y="177.8" text-anchor="end" fill="#9ece6a" font-size="15" font-weight="600">5.75%</text>
 <circle cx="30" cy="199.2" r="5" fill="#e0af68"/>
       <text x="46" y="204.2" fill="#c0caf5" font-size="15">JavaScript</text>
-      <text x="416" y="204.2" text-anchor="end" fill="#e0af68" font-size="15" font-weight="600">1.98%</text>
+      <text x="416" y="204.2" text-anchor="end" fill="#e0af68" font-size="15" font-weight="600">1.96%</text>
 <circle cx="30" cy="225.6" r="5" fill="#f7768e"/>
       <text x="46" y="230.6" fill="#c0caf5" font-size="15">PowerShell</text>
-      <text x="416" y="230.6" text-anchor="end" fill="#f7768e" font-size="15" font-weight="600">1.94%</text>
+      <text x="416" y="230.6" text-anchor="end" fill="#f7768e" font-size="15" font-weight="600">1.92%</text>
 <circle cx="30" cy="252" r="5" fill="#2ac3de"/>
       <text x="46" y="257" fill="#c0caf5" font-size="15">Other</text>
-      <text x="416" y="257" text-anchor="end" fill="#2ac3de" font-size="15" font-weight="600">0.66%</text>
+      <text x="416" y="257" text-anchor="end" fill="#2ac3de" font-size="15" font-weight="600">0.65%</text>
     <path d="M24 272H416" stroke="#3b4261"/>
-    <text x="24" y="297" fill="#a9b1d6" font-size="11">Updated 2026-11-30</text>
+    <text x="24" y="297" fill="#a9b1d6" font-size="11">Updated 2026-12-02</text>
   </g>
 </svg>
