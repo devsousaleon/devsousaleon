@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" fill="none">
+  <title>Leonardo de Sousa: l minúsculo em traço cursivo entre sinais de código</title>
+  <defs>
+    <linearGradient id="azul" x1="7" y1="19" x2="83" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9bc9ff"/>
+      <stop offset="1" stop-color="#5796ff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#azul)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 23C17 25 12 29 7 33C11 36 16 40 20 43"/>
+    <path d="M70 22C74 25 79 28 83 32C79 36 74 40 70 43"/>
+    <path d="M62 19C59 28 56 39 52 47"/>
+  </g>
+  <path d="M32 47C36 39 42 30 43 20C44 13 40 10 36 16C31 24 31 43 35 48C38 52 43 50 47 46" stroke="#edf6ff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

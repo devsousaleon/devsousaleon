@@ -1,123 +1,87 @@
 <div align="center">
 
-<img src="./assets/profile-banner.svg" alt="Leonardo de Sousa — C#, .NET and Unity developer" width="100%" />
-
-# 👋 Hey, I'm Leonardo de Sousa
-
-### C# & .NET Developer · Desktop Applications · Unity Game Development
-
-I'm a Brazilian developer who enjoys turning ideas into practical software and playable experiences.
-
-My main tools are **C#**, **.NET**, **Unity**, and **SQL**. I work on desktop applications, database integration, and game mechanics, with attention to clear business rules, consistent interfaces, and maintainable code.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's_connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/leonardo-de-sousa-aa20912a5/)
-[![Email](https://img.shields.io/badge/Email-Get_in_touch-EA4335?style=for-the-badge)](mailto:sousaleon1508@gmail.com)
-
-</div>
-
----
-
-## 🧑‍💻 About me
-
-- 🖥️ I build desktop tools with **.NET, WinForms, and DevExpress**.
-- 🗃️ I work with relational databases and **Entity Framework Core**, connecting application behavior to persistent data.
-- 🎮 I recreate classic games in **Unity** and explore my own ideas for 2D gameplay.
-- 🧩 I enjoy refining existing projects: naming conventions, interface consistency, authentication, and the organization of business logic.
-- ⚙️ I'm interested in automating repetitive work, including workflows that connect forms, spreadsheets, and reports.
-- 🌱 I'm expanding my knowledge of **backend development, software architecture, and game development**.
-
-```csharp
-public class LeonardoSousa
-{
-    public string Role => "C# / .NET Developer";
-    public string Location => "Brazil";
-
-    public string[] MainStack => new[]
-    {
-        "C#", ".NET", "Unity", "SQL"
-    };
-
-    public string[] CurrentlyExploring => new[]
-    {
-        "Backend development and software architecture",
-        "Original 2D games and reusable game systems",
-        "Workflow automation",
-        "Local AI tools and AI-assisted development"
-    };
-}
-```
-
-## 🛠️ Tech stack
-
-**Languages & application development**
-
-![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![WinForms](https://img.shields.io/badge/WinForms-0078D4?style=for-the-badge)
-![DevExpress](https://img.shields.io/badge/DevExpress-FF7200?style=for-the-badge)
-![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-512BD4?style=for-the-badge)
-![Unity](https://img.shields.io/badge/Unity-222222?style=for-the-badge&logo=unity&logoColor=white)
-
-**Databases**
-
-![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-**Tools & organization**
-
-![Visual Studio](https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)
-![Trello](https://img.shields.io/badge/Trello-0052CC?style=for-the-badge&logo=trello&logoColor=white)
-
-## 📌 Selected projects
-
-| Project | What I've been building | Stack |
-| --- | --- | --- |
-| [🖥️ JustDoTheWork](https://github.com/devsousaleon/JustDoTheWork) | A desktop task management system covering creation, execution, pause, and completion, with time tracking, activity history, report templates, and user management. | C#, .NET 8, WinForms, DevExpress, EF Core, SQL Server / PostgreSQL |
-| [🎮 Classic game recreations](https://github.com/devsousaleon/unity-2d-projects) | Recreations of Space Invaders, Breakout, and Pong, exploring classic gameplay alongside additional modes and maps. | Unity, C# |
-
-## 🔭 What I'm exploring
-
-**Software:** clearer architecture, backend services, and automation that reduces repetitive manual work.
-
-**Games:** original 2D concepts with approachable mechanics, reusable assets, and a scope I can develop step by step.
-
-**AI:** experimenting with local tools such as Ollama and learning how to guide AI agents while reviewing their output and making the technical decisions.
-
-## 📊 GitHub activity
-
-<div align="center">
-
-<a href="https://github.com/devsousaleon">
-  <img src="./assets/github-stats.svg" alt="Public GitHub repositories, stars, followers, forks, commits and pull requests" width="58%" />
-  <img src="./assets/top-languages.svg" alt="Language distribution by code size in my original public repositories" width="40%" />
-</a>
-
-<sub>Public GitHub data · updated daily · language percentages reflect code size in repositories.</sub>
-
-</div>
-
-## 🌎 Languages
-
-| Language | Level |
-| --- | --- |
-| 🇧🇷 Portuguese | Native |
-| 🇺🇸 English | Intermediate |
-
-## 📬 Let's connect
-
-I'm happy to talk about **C#**, **desktop applications**, **Unity**, **automation**, and the process of learning through real projects.
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Leonardo_de_Sousa-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/leonardo-de-sousa-aa20912a5/)
-[![Email](https://img.shields.io/badge/Email-sousaleon1508%40gmail.com-EA4335?style=for-the-badge)](mailto:sousaleon1508@gmail.com)
+<img src="./assets/profile-banner.svg" alt="Leonardo de Sousa — Desenvolvedor C# e .NET. Entre códigos e novos mundos." width="100%" />
 
 <br />
 
-**Building useful software. Exploring game systems. Learning with every project.**
+<!-- Ative quando o portfólio estiver publicado, trocando URL_DO_PORTFOLIO:
+<a href="URL_DO_PORTFOLIO"><img src="./assets/buttons/portfolio.svg" alt="Ver portfólio" height="44" /></a>
+-->
+<a href="https://www.linkedin.com/in/leonardo-de-sousa-aa20912a5/"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" height="44" /></a>
+<a href="mailto:sousaleon1508@gmail.com"><img src="./assets/buttons/email.svg" alt="E-mail" height="44" /></a>
 
+</div>
+
+## // agora
+
+<img src="./assets/now.svg" alt="CartSys Software, desde setembro de 2026: migração do sistema de Protesto do desktop para a web, com desenvolvimento full stack. Mais de 20 segundos a menos na gravação dos selos enviados, após otimizar a exportação." width="100%" />
+
+## // projetos
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/devsousaleon/JustDoTheWork"><img src="./assets/projects/justdothework-desktop.png" alt="Painel desktop do JustDoTheWork com atividades pendentes, em execução e pausadas" /></a>
+      <h3><a href="https://github.com/devsousaleon/JustDoTheWork">JustDoTheWork · Desktop</a></h3>
+      <p>Fluxo de atividades com permissões por perfil, histórico de execução e relatórios com campos dinâmicos.</p>
+      <sub><code>C#</code> <code>.NET 8</code> <code>WinForms</code> <code>DevExpress</code> <code>EF Core</code> <code>SQL Server</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="./assets/projects/justdothework-web.jpg" alt="Quadro web do JustDoTheWork com cartões nas colunas Pendente, Executando e Pausado" />
+      <h3>JustDoTheWork · Web</h3>
+      <p>Quadro de tarefas por arraste, registro de tempo e relatórios com prévia para impressão. <i>Em desenvolvimento.</i></p>
+      <sub><code>React</code> <code>TypeScript</code> <code>ASP.NET Core</code> <code>EF Core</code></sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/devsousaleon/unity-2d-projects/tree/main/Space%20Invaders%20Remake"><img src="./assets/projects/space-invaders.png" alt="Partida do Space Invaders Remake com a nave atrás das barreiras" /></a>
+      <h3><a href="https://github.com/devsousaleon/unity-2d-projects/tree/main/Space%20Invaders%20Remake">Space Invaders Remake</a></h3>
+      <p>Recriação 2D com barreiras de proteção e inimigos que aceleram conforme a formação diminui.</p>
+      <sub><code>Unity</code> <code>C#</code> <code>Pixel Art</code></sub>
+    </td>
+  </tr>
+</table>
+
+## // ferramentas
+
+<img src="./assets/tools.svg" alt="Ferramentas: C#, .NET, ASP.NET Core, EF Core, WinForms, DevExpress, React, TypeScript, SQL Server, PostgreSQL, MySQL, Unity e Git" width="100%" />
+
+## // atividade
+
+<a href="https://github.com/devsousaleon"><img src="./assets/github-stats.svg" alt="Atividade pública no GitHub: commits e pull requests do ano, repositórios públicos e seguidores" width="100%" /></a>
+
+<details>
+<summary><b>Trajetória</b>: Suporte → QA → Full stack</summary>
+
+<br />
+
+| Período | Função na CartSys Software | Destaques |
+| --- | --- | --- |
+| set/2026 → hoje | Desenvolvimento full stack | Gravação de imagens e anexos nos lançamentos de despesas dos sistemas de Protesto e RTDPJ; correções nos sistemas desktop em C# e nos backups Firebird `.NBK`. |
+| nov/2025 → set/2026 | QA Tester | Testes em sistemas cartorários e no CartSys Backup, incluindo NFS-e; ferramenta para validar o cálculo de emolumentos. |
+| jan/2024 → nov/2025 | Analista de suporte | Diagnóstico de problemas de clientes e testes de novas versões antes das atualizações. |
+
+Finalizando a graduação em **Análise e Desenvolvimento de Sistemas**.
+
+</details>
+
+<details>
+<summary><b>Certificados</b>: C#, Git, desenvolvimento de jogos e pixel art</summary>
+
+<br />
+
+- **C# Completo e Profissional**: Udemy, 2025 (71,5 h)
+- **Git e GitHub do básico ao avançado**: Udemy, 2025 (8,5 h)
+- **Desenvolvimento de jogos · CSJ Academy**: Crie Seus Jogos, 2023 (40 h)
+- **Pixel Art do zero ao avançado**: Udemy, 2024 (49 h)
+- **Game Design**: Crie Seus Jogos, 2022 (5 h)
+- **Pixel Top Down**: CSJ Digital, 2026
+
+</details>
+
+<br />
+
+<div align="center">
+  <img src="./assets/brand/logo.svg" alt="" width="60" />
+  <br />
+  <sub><code>Entre códigos e novos mundos.</code></sub>
 </div>

@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { collectData, generateCards, renderLanguages, summarizeLanguages } from './generate-profile-cards.mjs';
+import { collectData, generateCards, renderStats } from './generate-profile-cards.mjs';
+import { renderBanner, renderButton, renderNow, renderTools } from './generate-brand-assets.mjs';
 
-function mockGitHub({ incomplete = false, failLanguages = false } = {}) {
+function mockGitHub({ incomplete = false, failProfile = false } = {}) {
   return async url => {
     const endpoint = new URL(url);
+    if (failProfile && endpoint.pathname === '/users/example') return { ok: false, status: 403 };
     let payload;
     if (endpoint.pathname === '/users/example') payload = { followers: 8 };
     else if (endpoint.pathname === '/users/example/repos') payload = [
@@ -19,9 +21,6 @@ function mockGitHub({ incomplete = false, failLanguages = false } = {}) {
       assert.match(endpoint.searchParams.get('q'), /is:public/);
       assert.match(endpoint.searchParams.get('q'), /2026-01-01\.\.2026-12-31/);
       payload = { total_count: endpoint.pathname.endsWith('commits') ? 12 : 2, incomplete_results: incomplete };
-    } else if (endpoint.pathname === '/repos/example/original/languages') {
-      if (failLanguages) return { ok: false, status: 403 };
-      payload = { 'C#': 300, HLSL: 100 };
     } else throw new Error(`Unexpected request: ${url}`);
     return { ok: true, status: 200, json: async () => payload };
   };
@@ -36,48 +35,45 @@ test('public metrics exclude private repositories and forks', async () => {
   assert.equal(data.forks, 1);
   assert.equal(data.commits, 12);
   assert.equal(data.pullRequests, 2);
-  assert.equal(data.languages[0].share, 0.75);
 });
 
-test('language shares use code bytes and preserve all bytes in Other', () => {
-  const languages = summarizeLanguages([{ A: 600, B: 200, C: 100, D: 50, E: 25, F: 15, G: 10 }, { A: 100 }]);
-  assert.equal(languages.length, 6);
-  assert.equal(languages.at(-1).name, 'Other');
-  assert.equal(languages.at(-1).bytes, 25);
-  assert.ok(Math.abs(languages.reduce((sum, language) => sum + language.share, 0) - 1) < 1e-12);
-  assert.deepEqual(summarizeLanguages([{}, { A: 0 }]), []);
+test('stats card escapes the username and shows the four metrics', () => {
+  const svg = renderStats({ username: '<x&y>', year: 2026, updated: '2026-10-10', repositories: 4, followers: 1, commits: 1234, pullRequests: 2 });
+  assert.match(svg, /&lt;x&amp;y&gt;/);
+  assert.doesNotMatch(svg, /<x&y>/);
+  assert.match(svg, /1\.234/);
+  assert.match(svg, /commits públicos em 2026/);
+  assert.match(svg, /@font-face/);
 });
 
-test('SVG escapes language names and supports empty repositories', () => {
-  const svg = renderLanguages({ username: 'example', updated: '2026-10-10', languages: summarizeLanguages([{ '<C & C++>': 100 }]) });
-  assert.match(svg, /&lt;C &amp; C\+\+&gt;/);
-  assert.doesNotMatch(svg, /<C &/);
-  assert.match(renderLanguages({ username: 'example', updated: '2026-10-10', languages: [] }), /No language data yet/);
+test('brand assets are self-contained SVGs', () => {
+  for (const svg of [renderBanner(), renderNow(), renderTools(), renderButton({ label: 'E-mail', icon: 'mail' })]) {
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.doesNotMatch(svg, /(?:href|src)="https?:/);
+  }
+  assert.match(renderBanner(), /prefers-reduced-motion/);
 });
 
-for (const [name, options] of [['incomplete search', { incomplete: true }], ['API failure', { failLanguages: true }]]) {
-  test(`${name} leaves both existing cards unchanged`, async () => {
+for (const [name, options] of [['incomplete search', { incomplete: true }], ['API failure', { failProfile: true }]]) {
+  test(`${name} leaves the existing card unchanged`, async () => {
     const directory = await mkdtemp(join(tmpdir(), 'profile-cards-'));
     try {
       await writeFile(join(directory, 'github-stats.svg'), 'previous stats');
-      await writeFile(join(directory, 'top-languages.svg'), 'previous languages');
       await assert.rejects(generateCards({ username: 'example', outputDirectory: directory, fetchImpl: mockGitHub(options), now }));
       assert.equal(await readFile(join(directory, 'github-stats.svg'), 'utf8'), 'previous stats');
-      assert.equal(await readFile(join(directory, 'top-languages.svg'), 'utf8'), 'previous languages');
-      assert.equal((await readdir(directory)).length, 2);
+      assert.equal((await readdir(directory)).length, 1);
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
   });
 }
 
-test('successful queries generate both cards', async () => {
+test('successful queries generate the stats card', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'profile-cards-'));
   try {
     await generateCards({ username: 'example', outputDirectory: directory, fetchImpl: mockGitHub(), now });
-    assert.match(await readFile(join(directory, 'github-stats.svg'), 'utf8'), /Public commits · 2026/);
-    assert.match(await readFile(join(directory, 'top-languages.svg'), 'utf8'), /75\.00%/);
-    assert.equal((await readdir(directory)).length, 2);
+    assert.match(await readFile(join(directory, 'github-stats.svg'), 'utf8'), /commits públicos em 2026/);
+    assert.equal((await readdir(directory)).length, 1);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
