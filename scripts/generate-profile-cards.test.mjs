@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectData, generateCards, renderStats } from './generate-profile-cards.mjs';
-import { renderBanner, renderButton, renderNow, renderTools } from './generate-brand-assets.mjs';
+import { content, renderBanner, renderBannerMobile, renderButton, renderNow, renderNowMobile, renderTools } from './generate-brand-assets.mjs';
 
 function mockGitHub({ incomplete = false, failProfile = false } = {}) {
   return async url => {
@@ -19,7 +19,7 @@ function mockGitHub({ incomplete = false, failProfile = false } = {}) {
     ];
     else if (endpoint.pathname.startsWith('/search/')) {
       assert.match(endpoint.searchParams.get('q'), /is:public/);
-      assert.match(endpoint.searchParams.get('q'), /2026-01-01\.\.2026-12-31/);
+      assert.match(endpoint.searchParams.get('q'), /2025-10-10\.\.2026-10-10/);
       payload = { total_count: endpoint.pathname.endsWith('commits') ? 12 : 2, incomplete_results: incomplete };
     } else throw new Error(`Unexpected request: ${url}`);
     return { ok: true, status: 200, json: async () => payload };
@@ -38,16 +38,16 @@ test('public metrics exclude private repositories and forks', async () => {
 });
 
 test('stats card escapes the username and shows the four metrics', () => {
-  const svg = renderStats({ username: '<x&y>', year: 2026, updated: '2026-10-10', repositories: 4, followers: 1, commits: 1234, pullRequests: 2 });
+  const svg = renderStats({ username: '<x&y>', updated: '2026-10-10', repositories: 4, followers: 1, commits: 1234, pullRequests: 2 });
   assert.match(svg, /&lt;x&amp;y&gt;/);
   assert.doesNotMatch(svg, /<x&y>/);
   assert.match(svg, /1\.234/);
-  assert.match(svg, /commits públicos em 2026/);
+  assert.match(svg, /commits em 12 meses/);
   assert.match(svg, /@font-face/);
 });
 
 test('brand assets are self-contained SVGs', () => {
-  for (const svg of [renderBanner(), renderNow(), renderTools(), renderButton({ label: 'E-mail', icon: 'mail' })]) {
+  for (const svg of [renderBanner(), renderBannerMobile(), renderNow(), renderNowMobile(), renderTools(), renderTools(content.tools, { mobile: true }), renderButton({ label: 'E-mail', icon: 'mail' })]) {
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
     assert.doesNotMatch(svg, /(?:href|src)="https?:/);
   }
@@ -72,8 +72,9 @@ test('successful queries generate the stats card', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'profile-cards-'));
   try {
     await generateCards({ username: 'example', outputDirectory: directory, fetchImpl: mockGitHub(), now });
-    assert.match(await readFile(join(directory, 'github-stats.svg'), 'utf8'), /commits públicos em 2026/);
-    assert.equal((await readdir(directory)).length, 1);
+    assert.match(await readFile(join(directory, 'github-stats.svg'), 'utf8'), /viewBox="0 0 900 /);
+    assert.match(await readFile(join(directory, 'github-stats-mobile.svg'), 'utf8'), /viewBox="0 0 330 /);
+    assert.equal((await readdir(directory)).length, 2);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

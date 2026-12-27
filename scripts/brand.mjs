@@ -26,6 +26,20 @@ export const theme = {
 // Space Mono advance width is 612/1000 em, so text width is predictable.
 export const monoWidth = (text, size, letterSpacing = 0) => [...text].length * (size * 0.612 + letterSpacing);
 
+// Width of the phone versions, close to the README column on a phone so text keeps its size.
+export const mobileWidth = 330;
+
+// SVG text does not wrap, so break it into lines of at most maxChars.
+export function wrapText(text, maxChars) {
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const line = lines.at(-1);
+    if (line && line.length + 1 + word.length > maxChars) lines.push(word);
+    else lines[lines.length - 1] = line ? `${line} ${word}` : word;
+  }
+  return lines;
+}
+
 export function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[char]);
 }

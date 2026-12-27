@@ -4,7 +4,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { root, theme, escapeXml, fontFaces, logoUri, studioUri, motionCss, glowDot, glowFilter, monoWidth } from './brand.mjs';
+import { root, theme, escapeXml, fontFaces, logoUri, studioUri, motionCss, glowDot, glowFilter, monoWidth, mobileWidth, wrapText } from './brand.mjs';
 
 export const content = {
   role: 'Desenvolvedor C# e .NET',
@@ -56,6 +56,28 @@ export function renderBanner(c = content) {
   </g>`, { motion: true });
 }
 
+export function renderBannerMobile(c = content) {
+  const summary = wrapText(c.summary, 42);
+  const taglineY = 176 + summary.length * 20 + 8;
+  const height = taglineY + 22;
+  return document(mobileWidth, height, `Leonardo de Sousa — ${c.role}. ${c.tagline}`, `  <defs>
+    ${glowFilter}
+    <radialGradient id="fade" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="studio-mask"><rect x="184" y="-10" width="140" height="140" fill="url(#fade)"/></mask>
+    <clipPath id="frame"><rect width="${mobileWidth}" height="${height}" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="${mobileWidth}" height="${height}" fill="${theme.background}"/>
+    <image href="${studioUri()}" x="184" y="-10" width="140" height="140" mask="url(#studio-mask)"/>
+    ${glowDot(160, 26, 1.5)}${glowDot(310, 196, 2, 1.4)}${glowDot(120, 112, 1.5, 2.6)}
+    <image href="${logoUri()}" x="18" y="32" width="46" height="34"/>
+    <text x="18" y="90" font-family="${theme.mono}" font-size="14" font-weight="700" fill="${theme.text}">leonardo<tspan fill="${theme.accent}">.</tspan><tspan font-weight="400" fill="#a4b3c9">sousa</tspan></text>
+    <text x="17" y="150" font-family="${theme.mono}" font-size="21" font-weight="700" letter-spacing="-1" fill="#f5f7fd">${escapeXml(c.role)}<tspan class="cursor" fill="${theme.accent}">_</tspan></text>
+    ${summary.map((line, index) => `<text x="18" y="${176 + index * 20}" font-family="${theme.sans}" font-size="14" fill="${theme.textSecondary}">${escapeXml(line)}</text>`).join('\n    ')}
+    <text x="18" y="${taglineY}" font-family="${theme.mono}" font-size="13" fill="${theme.textSoft}">${escapeXml(c.tagline)}</text>
+  </g>`, { motion: true });
+}
+
 const icons = {
   arrow: color => `<path d="M0 8h13M8 3l5 5-5 5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
   linkedin: color => `<rect x=".5" y=".5" width="15" height="15" rx="3" fill="none" stroke="${color}" stroke-width="1.6"/><path d="M4.5 7v4.5M4.5 4.6v.1M7.5 11.5V7m0 2c0-1.3.8-2.1 1.9-2.1s1.8.7 1.8 2.1v2.5" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -90,10 +112,34 @@ export function renderNow(c = content.now) {
   ${metricLines}`);
 }
 
-export function renderTools(tools = content.tools) {
-  const width = 900;
-  const left = 228;
-  const right = width - 24;
+export function renderNowMobile(c = content.now) {
+  const rows = [];
+  let y = 14;
+  const add = (lines, lineHeight, attributes) => {
+    for (const line of lines) rows.push(`<text x="18" y="${y += lineHeight}" ${attributes}>${escapeXml(line)}</text>`);
+  };
+  const secondary = `font-family="${theme.sans}" font-size="14" fill="${theme.textSecondary}"`;
+  add([c.label], 18, `font-family="${theme.sans}" font-size="12" letter-spacing="1" fill="${theme.textSecondary}"`);
+  y += 6;
+  add(wrapText(c.title, 32), 23, `font-family="${theme.sans}" font-size="17" font-weight="700" fill="${theme.text}"`);
+  y += 6;
+  add(c.lines.flatMap(line => wrapText(line, 42)), 20, secondary);
+  y += 18;
+  rows.push(`<path d="M18 ${y}H${mobileWidth - 18}" stroke="${theme.border}"/>`);
+  y += 6;
+  add([c.metric], 34, `font-family="${theme.mono}" font-size="32" font-weight="700" fill="${theme.accent}"`);
+  y += 4;
+  add(c.metricLines, 20, secondary);
+  const height = y + 20;
+  return document(mobileWidth, height, `${c.title}. ${c.metric} ${c.metricLines.join(' ')}`, `  <rect x=".5" y=".5" width="${mobileWidth - 1}" height="${height - 1}" rx="14" fill="${theme.surface}" stroke="${theme.border}"/>
+  ${rows.join('\n  ')}`);
+}
+
+export function renderTools(tools = content.tools, { mobile = false } = {}) {
+  const width = mobile ? mobileWidth : 900;
+  const left = mobile ? 18 : 228;
+  const right = width - (mobile ? 18 : 24);
+  const top = mobile ? 66 : 22;
   const chips = [];
   let x = left;
   let row = 0;
@@ -103,22 +149,27 @@ export function renderTools(tools = content.tools) {
       x = left;
       row++;
     }
-    chips.push({ tool, x, y: 22 + row * 44, width: chipWidth });
+    chips.push({ tool, x, y: top + row * 44, width: chipWidth });
     x += chipWidth + 10;
   }
-  const height = 22 + (row + 1) * 44 + 12;
+  const height = top + (row + 1) * 44 + (mobile ? 8 : 12);
+  const headingY = mobile ? 30 : height / 2 - 4;
+  const headingX = mobile ? 18 : 28;
   const body = chips.map(chip => `<rect x="${chip.x + 0.5}" y="${chip.y + 0.5}" width="${chip.width - 1}" height="33" rx="16.5" fill="${theme.surface}" stroke="#284466"/>
   <text x="${chip.x + chip.width / 2}" y="${chip.y + 22}" text-anchor="middle" font-family="${theme.mono}" font-size="13" fill="#dbe8fa">${escapeXml(chip.tool)}</text>`).join('\n  ');
   return document(width, height, `Ferramentas: ${tools.join(', ')}`, `  <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="14" fill="${theme.background}" stroke="${theme.border}"/>
-  <text font-family="${theme.sans}" font-size="12" letter-spacing="1.4" fill="${theme.textSecondary}"><tspan x="28" y="${height / 2 - 4}">FERRAMENTAS QUE</tspan><tspan x="28" y="${height / 2 + 14}" font-weight="700" fill="${theme.text}">DÃO VIDA ÀS IDEIAS</tspan></text>
+  <text font-family="${theme.sans}" font-size="12" letter-spacing="1.4" fill="${theme.textSecondary}"><tspan x="${headingX}" y="${headingY}">FERRAMENTAS QUE</tspan><tspan x="${headingX}" y="${headingY + 18}" font-weight="700" fill="${theme.text}">DÃO VIDA ÀS IDEIAS</tspan></text>
   ${body}`);
 }
 
 export async function generateBrandAssets(outputDirectory = join(root, 'assets')) {
   const files = [
     ['profile-banner.svg', renderBanner()],
+    ['profile-banner-mobile.svg', renderBannerMobile()],
     ['now.svg', renderNow()],
+    ['now-mobile.svg', renderNowMobile()],
     ['tools.svg', renderTools()],
+    ['tools-mobile.svg', renderTools(content.tools, { mobile: true })],
     ...content.buttons.map(button => [join('buttons', `${button.file}.svg`), renderButton(button)]),
   ];
   await mkdir(join(outputDirectory, 'buttons'), { recursive: true });
