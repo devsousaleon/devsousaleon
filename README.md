@@ -16,6 +16,8 @@
 
 A gestão de tarefas começou em WinForms, com permissões por perfil, histórico e relatórios. A evolução em React e ASP.NET Core, ainda em desenvolvimento, traz o quadro por arraste e o registro de tempo.
 
+Código: [versão desktop](https://github.com/devsousaleon/JustDoTheWork) · [versão web](https://github.com/devsousaleon/justdothework-web)
+
 <details>
 <summary>Ver as telas das duas versões</summary>
 
