@@ -1,48 +1,39 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/selo/topo-celular-escuro.svg" />
+  <source media="(max-width: 640px)" srcset="./assets/selo/topo-celular-claro.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/selo/topo-escuro.svg" />
+  <img src="./assets/selo/topo-claro.svg" alt="Leonardo de Sousa. Desenvolvedor C# e .NET em sistemas para cartórios." width="100%" />
+</picture>
 
-<picture><source media="(max-width: 640px)" srcset="./assets/profile-banner-mobile.svg" /><img src="./assets/profile-banner.svg" alt="Leonardo de Sousa — Desenvolvedor C# e .NET. Entre códigos e novos mundos." width="100%" /></picture>
+**[LinkedIn](https://www.linkedin.com/in/leonardo-de-sousa-aa20912a5/)** · **[E-mail](mailto:sousaleon1508@gmail.com)**
+<!-- Quando o portfólio estiver publicado, acrescente à linha acima: · **[Portfólio](URL_DO_PORTFOLIO)** -->
+
+## Projetos
+
+<a href="https://github.com/devsousaleon/JustDoTheWork"><img src="./assets/selo/justdothework.svg" alt="Dois selos unidos: a tabela da versão desktop evolui para o quadro da versão web" width="100%" /></a>
+
+### [JustDoTheWork](https://github.com/devsousaleon/JustDoTheWork), do desktop para a web
+
+A gestão de tarefas começou em WinForms, com permissões por perfil, histórico e relatórios. A evolução em React e ASP.NET Core, ainda em desenvolvimento, traz o quadro por arraste e o registro de tempo.
+
+<details>
+<summary>Ver as telas das duas versões</summary>
 
 <br />
 
-<!-- Ative quando o portfólio estiver publicado, trocando URL_DO_PORTFOLIO:
-<a href="URL_DO_PORTFOLIO"><img src="./assets/buttons/portfolio.svg" alt="Ver portfólio" height="44" /></a>
--->
-<a href="https://www.linkedin.com/in/leonardo-de-sousa-aa20912a5/"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" height="44" /></a>
-<a href="mailto:sousaleon1508@gmail.com"><img src="./assets/buttons/email.svg" alt="E-mail" height="44" /></a>
+<img src="./assets/projects/justdothework-desktop.png" alt="Versão desktop com atividades pendentes, em execução e pausadas" width="410" /> <img src="./assets/projects/justdothework-web.jpg" alt="Versão web com cartões nas colunas Pendente, Executando e Pausado" width="410" />
 
-</div>
+</details>
 
-## // agora
+<br />
 
-<picture><source media="(max-width: 640px)" srcset="./assets/now-mobile.svg" /><img src="./assets/now.svg" alt="CartSys Software, desde setembro de 2026: migração do sistema de Protesto do desktop para a web, com desenvolvimento full stack. Mais de 20 segundos a menos na gravação dos selos enviados, após otimizar a exportação." width="100%" /></picture>
+<a href="https://github.com/devsousaleon/emulagames"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/selo/emulagames-escuro.svg" /><img src="./assets/selo/emulagames-claro.svg" alt="EmulaGames: PC, PS2, PS3 e Super Nintendo em uma só biblioteca. Electron, React e TypeScript." width="410" /></picture></a> <a href="https://github.com/devsousaleon/controls-life"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/selo/controls-life-escuro.svg" /><img src="./assets/selo/controls-life-claro.svg" alt="Controls Life: finanças, rotina e controle de ponto no Windows. Electron, React e TypeScript." width="410" /></picture></a>
 
-## // projetos
+## Percurso
 
-<a href="https://github.com/devsousaleon/JustDoTheWork"><img align="left" width="360" src="./assets/projects/justdothework-desktop.png" alt="Painel desktop do JustDoTheWork com atividades pendentes, em execução e pausadas" /></a>
-<h3><a href="https://github.com/devsousaleon/JustDoTheWork">JustDoTheWork · Desktop</a></h3>
-<p>Fluxo de atividades com permissões por perfil, histórico de execução e relatórios com campos dinâmicos.</p>
-<sub><code>C#</code> <code>.NET 8</code> <code>WinForms</code> <code>DevExpress</code> <code>EF Core</code> <code>SQL Server</code></sub>
-<br clear="all" /><br />
+Hoje trabalho na migração do sistema de Protesto da CartSys do desktop para a web. Também deixei a gravação dos selos enviados mais de 20 segundos mais rápida.
 
-<img align="left" width="360" src="./assets/projects/justdothework-web.jpg" alt="Quadro web do JustDoTheWork com cartões nas colunas Pendente, Executando e Pausado" />
-<h3>JustDoTheWork · Web</h3>
-<p>Quadro de tarefas por arraste, registro de tempo e relatórios com prévia para impressão. <i>Em desenvolvimento.</i></p>
-<sub><code>React</code> <code>TypeScript</code> <code>ASP.NET Core</code> <code>EF Core</code></sub>
-<br clear="all" /><br />
-
-<a href="https://github.com/devsousaleon/unity-2d-projects/tree/main/Space%20Invaders%20Remake"><img align="left" width="360" src="./assets/projects/space-invaders.png" alt="Partida do Space Invaders Remake com a nave atrás das barreiras" /></a>
-<h3><a href="https://github.com/devsousaleon/unity-2d-projects/tree/main/Space%20Invaders%20Remake">Space Invaders Remake</a></h3>
-<p>Recriação 2D com barreiras de proteção e inimigos que aceleram conforme a formação diminui.</p>
-<sub><code>Unity</code> <code>C#</code> <code>Pixel Art</code></sub>
-<br clear="all" />
-
-## // ferramentas
-
-<picture><source media="(max-width: 640px)" srcset="./assets/tools-mobile.svg" /><img src="./assets/tools.svg" alt="Ferramentas: C#, .NET, ASP.NET Core, EF Core, WinForms, DevExpress, React, TypeScript, SQL Server, PostgreSQL, MySQL, Unity e Git" width="100%" /></picture>
-
-## // atividade
-
-<a href="https://github.com/devsousaleon"><picture><source media="(max-width: 640px)" srcset="./assets/github-stats-mobile.svg" /><img src="./assets/github-stats.svg" alt="Atividade pública no GitHub: commits e pull requests dos últimos 12 meses, repositórios públicos e seguidores" width="100%" /></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/selo/carimbo-suporte-escuro.svg" /><img src="./assets/selo/carimbo-suporte-claro.svg" alt="Analista de suporte na CartSys, desde janeiro de 2024" width="264" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/selo/carimbo-qa-escuro.svg" /><img src="./assets/selo/carimbo-qa-claro.svg" alt="QA Tester na CartSys, desde novembro de 2025" width="264" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/selo/carimbo-full-stack-escuro.svg" /><img src="./assets/selo/carimbo-full-stack-claro.svg" alt="Desenvolvedor full stack na CartSys, desde setembro de 2026" width="264" /></picture>
 
 <details>
 <summary><b>Trajetória</b>: Suporte → QA → Full stack</summary>
@@ -73,10 +64,13 @@ Finalizando a graduação em **Análise e Desenvolvimento de Sistemas**.
 
 </details>
 
+## Ferramentas
+
+- **Back-end:** C#, .NET, ASP.NET Core e EF Core
+- **Interface:** React, TypeScript, WinForms e DevExpress
+- **Dados:** SQL Server, PostgreSQL e MySQL
+- **Aplicativos e jogos:** Electron e Unity
+
 <br />
 
-<div align="center">
-  <img src="./assets/brand/logo.svg" alt="" width="60" />
-  <br />
-  <sub><code>Entre códigos e novos mundos.</code></sub>
-</div>
+<a href="mailto:sousaleon1508@gmail.com"><picture><source media="(max-width: 640px)" srcset="./assets/selo/postal-celular.svg" /><img src="./assets/selo/postal.svg" alt="Vamos conversar? Enviar e-mail para Leonardo de Sousa." width="100%" /></picture></a>
